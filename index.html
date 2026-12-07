@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GridOps AI — Intelligent Power Outage &amp; Restoration Management (demo)</title>
+  <meta name="description" content="Proposed demonstration: agentic AI command centre for transformer outages in Hosur. All data simulated.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="vendor/maplibre-gl.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to main content</a>
+  <div class="app" id="app">
+    <header class="topbar">
+      <button type="button" class="icon-btn nav-toggle" data-action="nav-toggle" aria-label="Open navigation" aria-controls="sidebar">
+        <i data-lucide="menu" aria-hidden="true"></i>
+      </button>
+      <div class="brand">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="2" width="28" height="28" rx="7"/><path d="M17.5 6 10 18h6l-1.5 8L22 14h-6z"/></svg>
+        <div class="brand-txt"><strong>GridOps AI</strong><span>Outage &amp; restoration · TNEB/TNPDCL demo</span></div>
+      </div>
+      <div class="search" role="search">
+        <label for="gsearch" class="sr-only">Search transformers, incidents, work orders, engineers, parts, stations or locations</label>
+        <i data-lucide="search" aria-hidden="true"></i>
+        <input id="gsearch" type="search" autocomplete="off" placeholder="Search TR-003, INC-…, WO-…, engineer, part, station  ( / )" role="combobox" aria-controls="search-results" aria-expanded="false" aria-autocomplete="list">
+        <ul id="search-results" role="listbox" hidden></ul>
+      </div>
+      <div class="hdr-clock" id="hdr-clock" aria-label="Simulated time"></div>
+      <div class="hdr-sim" id="hdr-sim"></div>
+      <div class="hdr-alerts" id="hdr-alerts"></div>
+      <button type="button" class="icon-btn ctx-toggle" data-action="ctx-toggle" aria-label="Toggle details panel" aria-controls="ctx">
+        <i data-lucide="panel-right" aria-hidden="true"></i>
+      </button>
+      <div class="profile" title="Demo operator">
+        <span class="avatar" aria-hidden="true">CR</span>
+        <span class="profile-txt"><strong>Control room</strong><span>Demo operator</span></span>
+      </div>
+    </header>
+
+    <nav class="sidebar" id="sidebar" aria-label="Primary"></nav>
+
+    <main class="workspace" id="main" tabindex="-1">
+      <div id="simstrip" hidden></div>
+      <section id="view-dashboard" class="view" aria-label="Dashboard">
+        <h1 class="sr-only">Operations dashboard</h1>
+        <div id="dash-kpis"></div>
+        <div class="map-wrap">
+          <div id="map" aria-label="3D map of Hosur with simulated transformer markers"></div>
+          <div id="map-ui"></div>
+        </div>
+        <div id="dash-panels"></div>
+      </section>
+      <section id="view-other" class="view" hidden></section>
+    </main>
+
+    <aside class="ctx" id="ctx" aria-label="Details"></aside>
+    <footer class="feed" id="feed" aria-label="Live activity"></footer>
+  </div>
+  <div id="modal-root"></div>
+  <div id="toasts" class="toasts" aria-live="polite" aria-atomic="false"></div>
+
+  <script src="vendor/maplibre-gl.js"></script>
+  <script src="vendor/chart.umd.js"></script>
+  <script src="vendor/lucide.min.js"></script>
+  <script src="data/config.js"></script>
+  <script src="data/transformers.js"></script>
+  <script src="data/engineers.js"></script>
+  <script src="data/inventory.js"></script>
+  <script src="data/maintenance.js"></script>
+  <script src="data/incidents.js"></script>
+  <script src="data/complaints.js"></script>
+  <script src="js/state.js"></script>
+  <script src="js/sim.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/map.js"></script>
+  <script src="js/views-core.js"></script>
+  <script src="js/views-ops.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
